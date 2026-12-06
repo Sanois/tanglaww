@@ -15,10 +15,8 @@ import logo from "../assets/logo.png";
 import Navbar from "../components/Navbar";
 import "./Home.css";
 
-const androidReleaseApiUrl =
-  "https://api.github.com/repos/Alfy111/tanglaww/releases/tags/android-apk";
-const androidReleaseUrl =
-  "https://github.com/Alfy111/tanglaww/releases/tag/android-apk";
+const androidApkUrl =
+  "https://github.com/newtical/tanglaww/releases/download/android-apk/tanglaw.apk";
 
 const programs = [
   { title: "General Education", icon: Globe },
@@ -381,41 +379,8 @@ function Home() {
 
     setDownloading(true);
 
-    try {
-      const response = await fetch(androidReleaseApiUrl, {
-        headers: { Accept: "application/vnd.github+json" },
-        cache: "no-store",
-      });
-
-      if (!response.ok) {
-        throw new Error("Unable to retrieve the latest Android release.");
-      }
-
-      const release = await response.json();
-      const apkAsset = release.assets?.find(
-        (asset) =>
-          asset.state === "uploaded" &&
-          (asset.name.toLowerCase().endsWith(".apk") ||
-            asset.content_type === "application/vnd.android.package-archive"),
-      );
-
-      if (!apkAsset?.browser_download_url) {
-        throw new Error("The latest Android release has no APK asset.");
-      }
-
-      const downloadLink = document.createElement("a");
-      downloadLink.href = apkAsset.browser_download_url;
-      downloadLink.download = apkAsset.name;
-      downloadLink.rel = "noopener";
-      document.body.appendChild(downloadLink);
-      downloadLink.click();
-      downloadLink.remove();
-    } catch (error) {
-      console.error(error);
-      window.location.assign(androidReleaseUrl);
-    } finally {
-      setDownloading(false);
-    }
+    window.location.href = androidApkUrl;
+    setDownloading(false);
   };
 
   return (
@@ -791,7 +756,7 @@ function Home() {
               </p>
               <a
                 className="landing-button button-navy"
-                href={androidReleaseUrl}
+                href={androidApkUrl}
                 onClick={downloadAndroidApk}
                 aria-disabled={downloading}
               >
